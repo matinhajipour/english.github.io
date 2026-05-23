@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Samples – FluentlyEnglish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0d0d; --surface: #161616; --card: #1e1e1e;
+      --accent: #c8f04a; --accent2: #4af0c8;
+      --text: #f0ede6; --muted: #888; --border: #2a2a2a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(13,13,13,0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 400; letter-spacing: 0.5px; transition: color 0.2s; }
+    nav ul a:hover, nav ul a.active { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: #0d0d0d !important; padding: 0.55rem 1.3rem; border-radius: 100px; font-weight: 500 !important; }
+
+    .page-hero {
+      padding: 10rem 4rem 5rem;
+      background: radial-gradient(ellipse 50% 50% at 80% 30%, rgba(74,240,200,0.07) 0%, transparent 60%);
+    }
+    .section-tag { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; letter-spacing: -2px; line-height: 1.05; margin-bottom: 1rem; }
+    .page-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.8; max-width: 500px; }
+
+    section { padding: 4rem 4rem 6rem; }
+
+    /* VIDEO SAMPLES */
+    .samples-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 2rem;
+    }
+    .video-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .video-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+    .video-thumb {
+      aspect-ratio: 16/9; background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .video-thumb::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(74,240,200,0.05) 0%, transparent 60%);
+    }
+    .play-btn {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(200,240,74,0.15);
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      position: relative; z-index: 1;
+    }
+    .play-btn:hover { background: var(--accent); transform: scale(1.1); }
+    .video-topic {
+      position: absolute; bottom: 0.8rem; left: 0.8rem;
+      background: rgba(13,13,13,0.85); border-radius: 6px;
+      padding: 0.3rem 0.7rem; font-size: 0.75rem; color: var(--muted);
+      z-index: 1;
+    }
+    .video-info { padding: 1.5rem; }
+    .video-level {
+      display: inline-block;
+      background: rgba(74,240,200,0.1); border: 1px solid rgba(74,240,200,0.3);
+      color: var(--accent2); font-size: 0.72rem; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 100px;
+      margin-bottom: 0.7rem;
+    }
+    .video-info h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .video-info p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+    .video-meta { display: flex; gap: 1rem; margin-top: 0.8rem; }
+    .video-meta span { font-size: 0.78rem; color: var(--muted); }
+
+    /* TESTIMONIALS */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;
+    }
+    .testimonial-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem;
+    }
+    .stars { color: var(--accent); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testimonial-card blockquote { color: var(--text); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .author-name { font-weight: 500; font-size: 0.9rem; }
+    .author-info { font-size: 0.78rem; color: var(--muted); }
+
+    /* METHOD */
+    .method-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2rem;
+    }
+    .step-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900;
+      color: rgba(200,240,74,0.08); position: absolute; top: 0.5rem; right: 1rem;
+      line-height: 1;
+    }
+    .step-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .step-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+    .cta-band {
+      background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 4rem; text-align: center;
+    }
+    .cta-band h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; }
+    .cta-band p { color: var(--muted); margin-bottom: 2rem; }
+    .btn-primary { background: var(--accent); color: #0d0d0d; padding: 0.9rem 2rem; border-radius: 100px; font-weight: 500; font-size: 0.95rem; text-decoration: none; transition: transform 0.2s, background 0.2s; display: inline-block; }
+    .btn-primary:hover { transform: translateY(-2px); background: #d4f55a; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    footer p { color: var(--muted); font-size: 0.85rem; }
+    footer nav ul { gap: 1.5rem; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { display: none; }
+      .page-hero, section, .cta-band { padding-left: 1.5rem; padding-right: 1.5rem; }
+      footer { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Fluently<span>English</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="samples.html" class="active">Samples</a></li>
+    <li><a href="classes.html">Classes</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="section-tag">See It Before You Buy</div>
+  <h1 class="page-title">Sample Lessons<br/>& Student Results</h1>
+  <p class="page-sub">Watch real lessons, hear from real students, and see exactly how FluentlyEnglish works before you commit to anything.</p>
+</div>
+
+<section>
+  <div class="section-tag">Free Sample Lessons</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:0.5rem;">Watch How We Teach</h2>
+  <p style="color:var(--muted);font-size:0.95rem;margin-bottom:1rem;">Each video gives you a real look at how a FluentlyEnglish class feels.</p>
+
+  <div class="samples-grid">
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn">▶</div>
+        <div class="video-topic">🎬 Sample Lesson</div>
+      </div>
+      <div class="video-info">
+        <span class="video-level">Beginner · A1</span>
+        <h3>Your First English Conversation</h3>
+        <p>Learn how to introduce yourself, ask simple questions, and hold your very first conversation in English.</p>
+        <div class="video-meta">
+          <span>⏱ 12 min</span>
+          <span>👤 1-on-1 Style</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn">▶</div>
+        <div class="video-topic">🎬 Sample Lesson</div>
+      </div>
+      <div class="video-info">
+        <span class="video-level">Intermediate · B1</span>
+        <h3>Expressing Opinions Naturally</h3>
+        <p>How to share your thoughts, agree, disagree, and sound natural when discussing any topic in English.</p>
+        <div class="video-meta">
+          <span>⏱ 18 min</span>
+          <span>👥 Group Style</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn">▶</div>
+        <div class="video-topic">🎬 Sample Lesson</div>
+      </div>
+      <div class="video-info">
+        <span class="video-level">Advanced · C1</span>
+        <h3>Mastering Idiomatic English</h3>
+        <p>Go beyond textbook English — learn idioms, phrasal verbs, and the expressions native speakers actually use.</p>
+        <div class="video-meta">
+          <span>⏱ 22 min</span>
+          <span>👤 1-on-1 Style</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn">▶</div>
+        <div class="video-topic">🎬 Sample Lesson</div>
+      </div>
+      <div class="video-info">
+        <span class="video-level">Business · B2–C1</span>
+        <h3>English for Meetings & Emails</h3>
+        <p>Professional vocabulary, email writing, and how to communicate confidently in a business environment.</p>
+        <div class="video-meta">
+          <span>⏱ 20 min</span>
+          <span>👥 Group Style</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--surface); padding-top: 4rem; padding-bottom: 4rem;">
+  <div class="section-tag">Our Teaching Method</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:2rem;">How Every Class Works</h2>
+  <div class="method-steps">
+    <div class="step-card"><div class="step-num">1</div><h3>Warm-Up</h3><p>We start with free talking to activate your English and get you comfortable speaking immediately.</p></div>
+    <div class="step-card"><div class="step-num">2</div><h3>Core Lesson</h3><p>The main topic — vocabulary, grammar, or skills — taught in context with real examples and practice.</p></div>
+    <div class="step-card"><div class="step-num">3</div><h3>Speaking Practice</h3><p>You speak. We listen. Guided exercises and conversations that push you to use everything you just learned.</p></div>
+    <div class="step-card"><div class="step-num">4</div><h3>Feedback</h3><p>Personalized corrections and notes sent after every class so you know exactly what to work on next.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-tag">Student Reviews</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:0.5rem;">What Our Students Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"After just 2 months I was able to have full conversations in English. The immersion method really works!"</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩</div>
+        <div><div class="author-name">Sofia M.</div><div class="author-info">B1 → C1 in 6 months</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"I passed my IELTS with a 7.5 after taking the advanced course. Couldn't have done it without FluentlyEnglish."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">👨</div>
+        <div><div class="author-name">Ahmed K.</div><div class="author-info">IELTS 7.5 — Goal Achieved</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The flexible schedule made it possible for me to study while working full time. Highly recommend the private classes."</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩</div>
+        <div><div class="author-name">Yuki T.</div><div class="author-info">Business English Student</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <h2>Ready to Start Learning?</h2>
+  <p>Pick a class that fits your level and goal — first trial session available.</p>
+  <a href="classes.html" class="btn-primary">View All Classes →</a>
+</div>
+
+<footer>
+  <a href="index.html" class="logo">Fluently<span>English</span></a>
+  <p>© 2026 FluentlyEnglish. All rights reserved.</p>
+  <nav><ul style="list-style:none;display:flex;gap:1.5rem;">
+    <li><a href="samples.html" style="color:var(--muted);text-decoration:none;font-size:0.85rem;">Samples</a></li>
+    <li><a href="classes.html" style="color:var(--muted);text-decoration:none;font-size:0.85rem;">Classes</a></li>
+    <li><a href="contact.html" style="color:var(--muted);text-decoration:none;font-size:0.85rem;">Contact</a></li>
+  </ul></nav>
+</footer>
+</body>
+</html>

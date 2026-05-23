@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Classes – FluentlyEnglish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0d0d; --surface: #161616; --card: #1e1e1e;
+      --accent: #c8f04a; --accent2: #4af0c8;
+      --text: #f0ede6; --muted: #888; --border: #2a2a2a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 4rem; background: rgba(13,13,13,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--text); text-decoration: none; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 400; letter-spacing: 0.5px; transition: color 0.2s; }
+    nav ul a:hover, nav ul a.active { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: #0d0d0d !important; padding: 0.55rem 1.3rem; border-radius: 100px; font-weight: 500 !important; }
+
+    .page-hero { padding: 10rem 4rem 5rem; background: radial-gradient(ellipse 50% 50% at 20% 60%, rgba(200,240,74,0.07) 0%, transparent 60%); }
+    .section-tag { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; letter-spacing: -2px; line-height: 1.05; margin-bottom: 1rem; }
+    .page-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.8; max-width: 500px; }
+
+    section { padding: 4rem 4rem 5rem; }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;
+    }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem;
+      position: relative; transition: border-color 0.2s, transform 0.2s;
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(160deg, rgba(200,240,74,0.05) 0%, var(--card) 50%);
+    }
+    .popular-badge {
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #0d0d0d;
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 0 0 10px 10px;
+    }
+    .plan-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .plan-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 1.5rem; }
+    .plan-price { margin-bottom: 0.3rem; }
+    .price-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; line-height: 1; }
+    .price-period { color: var(--muted); font-size: 0.85rem; }
+    .price-note { color: var(--muted); font-size: 0.78rem; margin-bottom: 2rem; }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+    .plan-features li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.88rem; color: var(--muted); }
+    .plan-features li.yes { color: var(--text); }
+    .plan-features li.yes::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .plan-features li.no::before { content: '–'; color: var(--border); flex-shrink: 0; }
+    .btn-primary { background: var(--accent); color: #0d0d0d; padding: 0.9rem 2rem; border-radius: 100px; font-weight: 500; font-size: 0.95rem; text-decoration: none; transition: transform 0.2s; display: inline-block; text-align: center; width: 100%; }
+    .btn-primary:hover { transform: translateY(-2px); background: #d4f55a; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); padding: 0.9rem 2rem; border-radius: 100px; font-weight: 400; font-size: 0.95rem; text-decoration: none; display: inline-block; text-align: center; width: 100%; transition: border-color 0.2s; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* COURSE TYPES */
+    .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .course-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; transition: border-color 0.2s; }
+    .course-card:hover { border-color: var(--accent2); }
+    .course-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .course-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .course-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+    .course-tag { display: inline-block; margin-top: 1rem; font-size: 0.75rem; color: var(--accent2); border: 1px solid rgba(74,240,200,0.3); padding: 0.25rem 0.7rem; border-radius: 100px; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; max-width: 700px; }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+    .faq-q { font-weight: 500; margin-bottom: 0.6rem; }
+    .faq-a { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    footer p { color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; } nav ul { display: none; }
+      .page-hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      footer { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Fluently<span>English</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="samples.html">Samples</a></li>
+    <li><a href="classes.html" class="active">Classes</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="section-tag">Enroll Today</div>
+  <h1 class="page-title">Choose Your<br/>Learning Path</h1>
+  <p class="page-sub">Flexible plans for every level and goal. All classes are live, online, and taught entirely in English.</p>
+</div>
+
+<section>
+  <div class="section-tag">Course Types</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:0.5rem;">What Do You Want to Learn?</h2>
+  <div class="course-grid">
+    <div class="course-card"><div class="course-icon">🗣️</div><h3>General English</h3><p>Build your confidence in everyday English — speaking, listening, reading, and writing for real life situations.</p><span class="course-tag">All Levels</span></div>
+    <div class="course-card"><div class="course-icon">💼</div><h3>Business English</h3><p>Professional communication, emails, meetings, presentations, and vocabulary for the workplace.</p><span class="course-tag">B1 – C1</span></div>
+    <div class="course-card"><div class="course-icon">📋</div><h3>IELTS Preparation</h3><p>Targeted prep for the IELTS exam — all four skills with practice tests and personalized strategies.</p><span class="course-tag">B1 – C1</span></div>
+    <div class="course-card"><div class="course-icon">✍️</div><h3>TOEFL Preparation</h3><p>Master the TOEFL format, improve your academic English, and hit your target score with confidence.</p><span class="course-tag">B2 – C1</span></div>
+    <div class="course-card"><div class="course-icon">🎙️</div><h3>Conversation Club</h3><p>Weekly group sessions focused purely on speaking — topics, debates, and discussion with other learners.</p><span class="course-tag">B1 – C2</span></div>
+    <div class="course-card"><div class="course-icon">🚀</div><h3>Intensive English</h3><p>Fast-track your fluency with daily sessions and intensive practice. Results in weeks, not months.</p><span class="course-tag">All Levels</span></div>
+  </div>
+</section>
+
+<section style="background: var(--surface);">
+  <div class="section-tag">Pricing</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:0.5rem;">Simple, Honest Pricing</h2>
+  <p style="color:var(--muted);font-size:0.95rem;margin-bottom:2rem;">No hidden fees. Cancel anytime. First trial session at no cost.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="plan-name">Single Session</div>
+      <div class="plan-desc">Perfect for trying it out or occasional practice sessions.</div>
+      <div class="plan-price"><span class="price-num">$15</span></div>
+      <div class="price-note">per 60-minute session</div>
+      <ul class="plan-features">
+        <li class="yes">1 live session with instructor</li>
+        <li class="yes">Post-session feedback notes</li>
+        <li class="yes">Flexible scheduling</li>
+        <li class="no">Priority booking</li>
+        <li class="no">Study materials included</li>
+      </ul>
+      <a href="contact.html" class="btn-outline">Book a Session</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-name">Monthly Plan</div>
+      <div class="plan-desc">8 sessions per month — the most effective way to learn consistently.</div>
+      <div class="plan-price"><span class="price-num">$89</span></div>
+      <div class="price-period">/ month</div>
+      <div class="price-note">~$11 per session · Save 27%</div>
+      <ul class="plan-features">
+        <li class="yes">8 live sessions per month</li>
+        <li class="yes">Post-session feedback notes</li>
+        <li class="yes">Priority scheduling</li>
+        <li class="yes">Study materials included</li>
+        <li class="yes">Progress tracking</li>
+      </ul>
+      <a href="contact.html" class="btn-primary">Get Started →</a>
+    </div>
+
+    <div class="price-card">
+      <div class="plan-name">Intensive Plan</div>
+      <div class="plan-desc">16 sessions per month for fast-track learners who want results quickly.</div>
+      <div class="plan-price"><span class="price-num">$149</span></div>
+      <div class="price-period">/ month</div>
+      <div class="price-note">~$9.30 per session · Save 38%</div>
+      <ul class="plan-features">
+        <li class="yes">16 live sessions per month</li>
+        <li class="yes">Post-session feedback notes</li>
+        <li class="yes">Priority scheduling</li>
+        <li class="yes">All study materials</li>
+        <li class="yes">Weekly progress report</li>
+      </ul>
+      <a href="contact.html" class="btn-outline">Book Intensive</a>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:var(--muted);font-size:0.85rem;margin-top:2rem;">
+    🎁 First trial session is free — no credit card required. <a href="contact.html" style="color:var(--accent);text-decoration:none;">Book yours now →</a>
+  </p>
+</section>
+
+<section>
+  <div class="section-tag">FAQ</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:0.5rem;">Common Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q">Do I need any prior English knowledge?</div><div class="faq-a">No. We accept complete beginners (A1) through advanced speakers (C2). Your first session includes a short level assessment so we place you in the right track.</div></div>
+    <div class="faq-item"><div class="faq-q">What platform are classes held on?</div><div class="faq-a">All classes are held live via Zoom or Google Meet. You just need a device with a camera and microphone — no downloads or special software required.</div></div>
+    <div class="faq-item"><div class="faq-q">Can I cancel or reschedule a session?</div><div class="faq-a">Yes. You can reschedule any session up to 24 hours in advance at no charge. Monthly plan sessions roll over for up to 2 weeks.</div></div>
+    <div class="faq-item"><div class="faq-q">Are classes 1-on-1 or group?</div><div class="faq-a">Both options are available. Private sessions are fully customized to your needs. Group sessions (max 4 students) are great for conversation practice and cost less per session.</div></div>
+    <div class="faq-item"><div class="faq-q">How do I pay?</div><div class="faq-a">We accept all major credit/debit cards, PayPal, and Wise. Payment is secure and handled at the time of booking.</div></div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="logo">Fluently<span>English</span></a>
+  <p>© 2026 FluentlyEnglish. All rights reserved.</p>
+  <nav><ul style="list-style:none;display:flex;gap:1.5rem;">
+    <li><a href="samples.html" style="color:var(--muted);text-decoration:none;font-size:0.85rem;">Samples</a></li>
+    <li><a href="classes.html" style="color:var(--muted);text-decoration:none;font-size:0.85rem;">Classes</a></li>
+    <li><a href="contact.html" style="color:var(--muted);text-decoration:none;font-size:0.85rem;">Contact</a></li>
+  </ul></nav>
+</footer>
+</body>
+</html>
